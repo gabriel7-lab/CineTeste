@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Painel ADM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    body {
+      background: #333;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 40px;
+      border-radius: 10px;
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00c2c2;
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 12px;
+      width: 100%;
+      margin-bottom: 20px;
+      font-size: 18px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background-color: #00c2c2;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #009090;
+    }
+
+    .mensagem-erro {
+      color: red;
+      margin-top: 20px;
+    }
+
+    .voltar-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 15px;
+      background-color: #444;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .voltar-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Painel de Administração</h1>
+    <input type="text" id="login" placeholder="Usuário" />
+    <input type="password" id="senha" placeholder="Senha" />
+    <button onclick="verificarLogin()">Entrar</button>
+    <div class="mensagem-erro" id="erroMensagem"></div>
+    <a href="pes.html" class="voltar-btn">Voltar para a Pesquisa de Álbum</a>
+  </div>
+
+  <script>
+    function verificarLogin() {
+      const login = document.getElementById("login").value;
+      const senha = document.getElementById("senha").value;
+      const erroDiv = document.getElementById("erroMensagem");
+
+      if (login === "Jorgeadimin" && senha === "gata123") {
+        window.location.href = "painel.html"; // Página de painel do admin
+      } else {
+        erroDiv.textContent = "Usuário ou senha incorretos. Tente novamente.";
+      }
+    }
+  </script>
+
+</body>
+</html>

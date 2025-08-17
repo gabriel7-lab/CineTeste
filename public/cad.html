@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel de Administração - Cadastro de Álbuns</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    body {
+      background: #333;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .painel-wrapper {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .painel-container {
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 30px;
+      border-radius: 10px;
+      width: 420px;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00c2c2;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    input[type="date"] {
+      padding: 12px;
+      width: 100%;
+      margin-bottom: 15px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background-color: #00c2c2;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #009090;
+    }
+
+    .voltar-btn {
+      padding: 12px 25px;
+      background-color: #444;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 16px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .voltar-btn:hover {
+      background-color: #222;
+    }
+
+    #codigoAlbumContainer {
+      margin-top: 10px;
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      max-width: 1000px;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid #555;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #555;
+    }
+
+    th {
+      background-color: #00c2c2;
+      color: black;
+    }
+
+    td button {
+      background-color: #d9534f;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    td button:hover {
+      background-color: #c9302c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="painel-wrapper">
+    <!-- Painel de Adição de Álbum -->
+    <div class="painel-container">
+      <h1>Adicionar Álbum</h1>
+      <input type="text" id="nomeCliente" placeholder="Nome do Cliente" />
+      <input type="text" id="nomeAlbum" placeholder="Nome do Álbum" />
+      <input type="date" id="dataPostagem" />
+      <input type="file" id="arquivoAlbum" accept=".rar" />
+      <button onclick="adicionarAlbum()">Adicionar Álbum</button>
+
+      <div id="codigoAlbumContainer" style="display: none;">
+        <p id="codigoAlbum"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabela de Listagem -->
+  <h1>Álbuns Cadastrados</h1>
+  <table id="tabelaAlbuns">
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Álbum</th>
+        <th>Data</th>
+        <th>Código</th>
+        <th>Remover</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Preenchido via JavaScript -->
+    </tbody>
+  </table>
+
+  <a href="pes.html" class="voltar-btn">Voltar para a Pesquisa de Álbum</a>
+
+  <script>
+    async function adicionarAlbum() {
+      const nomeCliente = document.getElementById("nomeCliente").value.trim();
+      const nomeAlbum = document.getElementById("nomeAlbum").value.trim();
+      const dataPostagem = document.getElementById("dataPostagem").value;
+      const arquivoAlbum = document.getElementById("arquivoAlbum").files[0];
+
+      if (nomeCliente && nomeAlbum && dataPostagem && arquivoAlbum) {
+        const formData = new FormData();
+        formData.append('nomeCliente', nomeCliente);
+        formData.append('nomeAlbum', nomeAlbum);
+        formData.append('dataPostagem', dataPostagem);
+        formData.append('arquivoAlbum', arquivoAlbum);
+
+        try {
+          const response = await fetch('/adicionar-album', {
+            method: 'POST',
+            body: formData
+          });
+
+          const data = await response.json();
+
+          if (data.sucesso) {
+            document.getElementById("codigoAlbum").textContent = `Código do Álbum: ${data.codigo}`;
+            document.getElementById("codigoAlbumContainer").style.display = "block";
+            alert(`Álbum "${nomeAlbum}" de "${nomeCliente}" adicionado com sucesso!`);
+            carregarAlbuns(); // Atualiza a tabela
+          } else {
+            alert("Erro: " + data.erro);
+          }
+        } catch (error) {
+          console.error("Erro ao adicionar álbum:", error);
+          alert("Erro ao adicionar álbum.");
+        }
+      } else {
+        alert("Por favor, preencha todos os campos.");
+      }
+    }
+
+    async function carregarAlbuns() {
+      try {
+        const response = await fetch('/listar-albuns');
+        const albuns = await response.json();
+
+        const tbody = document.querySelector('#tabelaAlbuns tbody');
+        tbody.innerHTML = '';
+
+        albuns.forEach(album => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${album.nomeCliente}</td>
+            <td>${album.nomeAlbum}</td>
+            <td>${album.dataPostagem}</td>
+            <td>${album.codigo}</td>
+            <td><button onclick="removerAlbum('${album.codigo}')">Remover</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (error) {
+        console.error("Erro ao carregar álbuns:", error);
+        alert("Erro ao carregar lista de álbuns.");
+      }
+    }
+
+    async function removerAlbum(codigo) {
+      if (confirm("Tem certeza que deseja remover este álbum?")) {
+        try {
+          const response = await fetch(`/remover-album/${codigo}`, {
+            method: 'DELETE'
+          });
+
+          const resultado = await response.json();
+
+          if (resultado.sucesso) {
+            alert("Álbum removido com sucesso.");
+            carregarAlbuns();
+          } else {
+            alert("Erro ao remover álbum: " + resultado.erro);
+          }
+        } catch (error) {
+          console.error("Erro ao remover álbum:", error);
+          alert("Erro ao remover álbum.");
+        }
+      }
+    }
+
+    // Carrega álbuns ao iniciar a página
+    window.onload = carregarAlbuns;
+  </script>
+
+</body>
+</html>

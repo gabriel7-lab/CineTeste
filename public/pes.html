@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pesquisar Álbum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    body {
+      background: url('fundo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background-color: black;
+    }
+
+    .logo {
+      height: 70px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 30px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00c2c2;
+    }
+
+    .botao-album,
+    .botao-adm {
+      background-color: white;
+      color: black;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .botao-album:hover,
+    .botao-adm:hover {
+      background-color: #ddd;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 100px auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #00c2c2;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 5px;
+      border: none;
+      width: 80%;
+      margin-bottom: 20px;
+    }
+
+    button.buscar {
+      background-color: #00c2c2;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button.buscar:hover {
+      background-color: #009090;
+    }
+
+    .resultado {
+      margin-top: 30px;
+    }
+
+    .resultado a {
+      display: inline-block;
+      background-color: white;
+      color: black;
+      padding: 12px 20px;
+      border-radius: 5px;
+      margin: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .resultado a:hover {
+      background-color: #ddd;
+    }
+
+    .mensagem-erro {
+      color: red;
+      margin-top: 20px;
+    }
+
+    .mensagem-info {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 18px;
+      padding: 20px;
+    }
+
+    .mensagem-final {
+      text-align: center;
+      font-size: 16px;
+      margin-top: 60px;
+      color: #ccc;
+    }
+
+    .icone-album {
+      width: 100px;
+      margin-top: 20px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.jpg" alt="Logo" class="logo" />
+    <div style="color: white; font-size: 24px; font-weight: bold;">Cine Foto Jorge</div>
+    <nav>
+      <div class="nav-links">
+        <a href="home.html">Portfólio</a>
+        <a href="even.html">Eventos</a>
+        <a href="cont.html">Contato</a>
+      </div>
+      <a href="pes.html"><button class="botao-album">Pesquise seu álbum</button></a>
+      <a href="login.html"><button class="botao-adm">Adicionar Álbum </button></a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Digite o código do seu álbum</h1>
+    <input type="text" id="codigo" placeholder="Ex: 1234" />
+    <button class="buscar" onclick="buscarAlbum()">Buscar</button>
+
+    <div id="nome-album" style="margin-top: 10px; font-weight: bold; color: #00c2c2;"></div>
+
+    <div class="resultado" id="resultado"></div>
+    <div class="mensagem-erro" id="mensagemErro"></div>
+  </div>
+
+  <div class="mensagem-info">
+    Nessa aba criamos um álbum totalmente online para você!<br>
+    Pode baixar seus momentos ou apenas visualizar.
+  </div>
+
+  <div class="mensagem-final">
+    ATENTE-SE: Após a liberação do código, o álbum ficará disponível nos próximos 30 dias.<br>
+    Após esta data, o álbum será deletado.
+  </div>
+
+  <script>
+    function buscarAlbum() {
+      const codigo = document.getElementById("codigo").value.trim();
+      const resultadoDiv = document.getElementById("resultado");
+      const erroDiv = document.getElementById("mensagemErro");
+      const nomeAlbumDiv = document.getElementById("nome-album");
+
+      resultadoDiv.innerHTML = "";
+      erroDiv.textContent = "";
+      nomeAlbumDiv.textContent = "";
+
+      if (!codigo) {
+        erroDiv.textContent = "Por favor, insira um código.";
+        return;
+      }
+
+      fetch(`/buscar-album/${codigo}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.erro) {
+            erroDiv.textContent = data.erro;
+          } else {
+            nomeAlbumDiv.textContent = `${data.nomeCliente} - ${data.nomeAlbum}`;
+            resultadoDiv.innerHTML = `
+              <img src="bum.png" class="icone-album" alt="Álbum"><br>
+              <a href="/${data.arquivo}" target="_blank">Visualizar Álbum</a>
+              <button onclick="baixarAlbum('${data.codigo}')">Baixar Álbum</button>
+            `;
+          }
+        })
+        .catch(err => {
+          console.error("Erro:", err);
+          erroDiv.textContent = "Erro ao buscar álbum.";
+        });
+    }
+
+    function baixarAlbum(codigo) {
+      fetch(`/baixar-album/${codigo}`)
+        .then(response => {
+          if (response.ok) {
+            return response.blob();
+          }
+          throw new Error('Álbum não encontrado.');
+        })
+        .then(blob => {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = `${codigo}.rar`;  // O nome do arquivo será o código do álbum com a extensão .rar
+          link.click();
+        })
+        .catch(error => {
+          console.error('Erro ao baixar álbum:', error);
+        });
+    }
+  </script>
+</body>
+</html>

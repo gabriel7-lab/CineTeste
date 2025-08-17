@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine Foto Jorge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    body {
+      background: url('fundo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background-color: black;
+    }
+
+    .logo {
+      height: 70px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 30px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00c2c2;
+    }
+
+    .botao-album {
+      background-color: white;
+      color: black;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .botao-album:hover {
+      background-color: #ddd;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: row;
+      padding: 40px;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: space-between;
+      align-items: flex-start;
+      min-height: 80vh;
+    }
+
+    .left {
+      flex: 1;
+      padding-right: 20px;
+    }
+
+    .left h2 {
+      color: #00c2c2;
+      font-size: 70px;
+      animation: slideInFromLeft 1.5s ease-out, cameraFlashReal 4s infinite;
+    }
+
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-100%) rotate(-90deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+      }
+    }
+
+    @keyframes cameraFlashReal {
+      0%, 50%, 100% {
+        text-shadow: 0 0 0 white;
+      }
+      2%, 4% {
+        text-shadow: 0 0 100px white;
+      }
+      3%, 5% {
+        text-shadow: 0 0 0 white;
+      }
+    }
+
+    .left p {
+      font-size: 18px;
+      margin-top: 150px;
+      font-family: 'Montserrat', sans-serif;
+      color: white;
+    }
+
+    .left p br {
+      margin: 10px 0;
+    }
+
+    .right {
+      flex: 1;
+    }
+
+    .right p {
+      font-size: 24px;
+    }
+
+    .right h1 {
+      color: #00c2c2;
+      font-size: 54px;
+    }
+
+    .descricao {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .carrossel {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 1000px;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 30px;
+      border-radius: 8px;
+      z-index: 100;
+    }
+
+    .carrossel h3 {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+
+    .carrossel-container {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    .carrossel-inner {
+      display: flex;
+      gap: 20px;
+      animation: scroll 10s linear infinite;
+    }
+
+    .carrossel-container img {
+      height: 120px;
+      width: auto;
+      border-radius: 8px;
+      transition: transform 0.4s ease;
+      flex-shrink: 0;
+    }
+
+    .carrossel-container img:hover {
+      transform: scale(1.4);
+      z-index: 2;
+    }
+
+    .ver-todas {
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .ver-todas a {
+      color: #00c2c2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .ver-todas a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.jpg" alt="Logo" class="logo">
+    <div style="color: white; font-size: 24px; font-weight: bold;">Cine Foto Jorge</div>
+    <nav>
+      <div class="nav-links">
+        <a href="home.html" class="active">Portfólio</a>
+        <a href="even.html">Eventos</a>
+        <a href="cont.html">Contato</a>
+      </div>
+      <a href="pes.html"><button class="botao-album">Pesquise seu álbum</button></a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <div class="left">
+      <div style="text-align: center;">
+        <h2 style="color: #00c2c2; font-size: 70px; animation: slideInFromLeft 1.8s ease-out, cameraFlashReal 3s infinite;">Fotógrafo</h2>
+        <img src="jr.jpeg" alt="Foto de Jorge" style="margin-top: 50px; width: 200px; border-radius: 10px; box-shadow: 0 5px 25px rgb(255, 253, 253);">
+      </div>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <p style="margin-top: 240px;">- Vamos levar suas fotos<br>e momentos para o outro nível</p>
+    </div>
+    <div class="right">
+      <p>Olá, prazer em conhecê-lo. Eu sou</p>
+      <h1>Jorge</h1>
+      <div class="descricao">
+        Colocaria algumas informações dele nesse campo<br>
+        preenchendo o vazio até lá em baixo nas imagens<br>
+        Colocaria algumas informações dele nesse campo<br>
+        preenchendo o vazio até lá em baixo nas imagens<br>
+        Colocaria algumas informações dele nesse campo<br>
+        preenchendo o vazio até lá em baixo nas imagens<br>
+      </div>
+    </div>
+  </div>
+
+  <div class="carrossel">
+    <h3>Últimas Imagens</h3>
+    <div class="carrossel-container">
+      <div class="carrossel-inner">
+        <img src="1.jpg" alt="Imagem 1">
+        <img src="2.jpg" alt="Imagem 2">
+        <img src="3.jpg" alt="Imagem 3">
+        <img src="4.jpg" alt="Imagem 4">
+        <img src="5.jpg" alt="Imagem 5">
+        <img src="6.jpg" alt="Imagem 6">
+        <img src="1.jpg" alt="Imagem 1">
+        <img src="2.jpg" alt="Imagem 2">
+        <img src="3.jpg" alt="Imagem 3">
+      </div>
+    </div>
+    <div class="ver-todas">
+      <a href="even.html">Ver Todas</a>
+    </div>
+  </div>
+
+  <script>
+    const portfolioLink = document.querySelector('.nav-links a[href="home.html"]');
+    portfolioLink.classList.add('active');
+  </script>
+</body>
+</html>
